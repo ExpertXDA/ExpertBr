@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="expertbr-session" content="EXPERTBR_LOCAL_SESSION">
+  <meta name="description" content="Measure your code in Bridges. Analyze repositories, compare growth, and make GitHub profile cards.">
+  <title>ExpertBr — Measure your code in Bridges.</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content" data-ru="К содержимому">Skip to content</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#dashboard" aria-label="ExpertBr"><img src="mark.svg" alt="" width="42" height="42"><span>ExpertBr</span></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#dashboard" data-view="dashboard"><span aria-hidden="true">▦</span><b data-en="Overview" data-ru="Обзор">Overview</b></a>
+        <a href="#projects" data-view="projects"><span aria-hidden="true">▱</span><b data-en="Projects" data-ru="Проекты">Projects</b></a>
+        <a href="#compare" data-view="compare"><span aria-hidden="true">◫</span><b data-en="Compare" data-ru="Сравнение">Compare</b></a>
+        <a href="#cards" data-view="cards"><span aria-hidden="true">▤</span><b>Card Studio</b></a>
+        <a href="#colors" data-view="colors"><span aria-hidden="true">◈</span><b>Color Studio</b></a>
+        <a href="#setup" data-view="setup"><span aria-hidden="true">⌁</span><b data-en="Set up ExpertBr" data-ru="Настройка ExpertBr">Set up ExpertBr</b></a>
+        <a href="#guide" data-view="guide"><span aria-hidden="true">⊞</span><b data-en="ExpertSI &amp; docs" data-ru="ExpertSI и документация">ExpertSI &amp; docs</b></a>
+      </nav>
+      <div class="rail-footer">
+        <span class="rail-rule"></span>
+        <div class="standard"><strong>1 Br</strong><span>= 90,000 <span data-en="lines" data-ru="строк">lines</span></span></div>
+        <small>ExpertSI / 1</small>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="topbar">
+        <div class="top-context"><span class="status-mark" aria-hidden="true"></span><span id="context" data-en="PUBLIC WORKSPACE" data-ru="ПУБЛИЧНОЕ ПРОСТРАНСТВО">PUBLIC WORKSPACE</span></div>
+        <div class="top-actions">
+          <label class="sr-only" for="motion" data-en="Motion intensity" data-ru="Интенсивность анимации">Motion intensity</label>
+          <select id="motion" class="quiet" title="Motion intensity"><option value="system" data-en="System motion" data-ru="Как в системе">System motion</option><option value="low" data-en="Low motion" data-ru="Меньше движения">Low motion</option><option value="off" data-en="Motion off" data-ru="Без движения">Motion off</option></select>
+          <label class="sr-only" for="locale">Language</label><select id="locale" class="quiet"><option value="en">EN</option><option value="ru">RU</option></select>
+          <button id="quick-action" class="button primary" type="button" data-en="Set up ExpertBr" data-ru="Настроить ExpertBr">Set up ExpertBr</button>
+        </div>
+      </header>
+      <div id="notice" role="status" hidden></div>
+
+      <section id="dashboard" class="page" aria-labelledby="dashboard-title">
+        <div class="page-intro"><div><p class="eyebrow" data-en="EXPERTBR ANALYTICS" data-ru="АНАЛИТИКА EXPERTBR">EXPERTBR ANALYTICS</p><h1 id="dashboard-title" data-en="Codebase overview" data-ru="Обзор кодовой базы">Codebase overview</h1><p id="dashboard-description" data-en="Measure your code in Bridges. See what makes up your codebase and how it changes." data-ru="Измеряй код в бриджах. Смотри, из чего состоит кодовая база и как она меняется.">Measure your code in Bridges. See what makes up your codebase and how it changes.</p></div><div class="form-actions"><span id="data-badge" class="outline-label"></span><button id="leave-import" class="button" type="button" hidden data-en="Return to local data" data-ru="Вернуться к локальным данным">Return to local data</button></div></div>
+        <div class="dashboard-grid">
+          <article class="panel size-panel">
+            <div class="panel-head"><h2 data-en="Total size" data-ru="Общий размер">Total size</h2><span id="method-badge" class="method"></span></div>
+            <div id="hero-size" class="hero-size"><span>—</span><em>Br</em></div>
+            <p id="hero-detail" class="hero-detail"></p>
+            <dl class="hero-counts" id="hero-counts"></dl>
+          </article>
+          <article class="panel trajectory">
+            <div class="panel-head"><h2 data-en="Growth history" data-ru="История роста">Growth history</h2><label><span class="sr-only" data-en="History window" data-ru="Период истории">History window</span><select id="period" class="quiet"><option value="all" data-en="All time" data-ru="За всё время">All time</option><option value="30">30d</option><option value="90">90d</option><option value="365">365d</option></select></label></div>
+            <div id="chart" class="plot"></div>
+            <output id="chart-detail" class="chart-details"></output>
+            <output id="chart-window" class="chart-details" hidden></output>
+          </article>
+          <article class="panel projects-panel">
+            <div class="panel-head"><h2 data-en="Projects" data-ru="Проекты">Projects</h2><a href="#projects" class="text-link" data-en="View all" data-ru="Все проекты">View all</a></div>
+            <div id="overview-projects" class="measure-list"></div>
+          </article>
+          <article class="panel language-panel">
+            <div class="panel-head"><h2 data-en="Code composition" data-ru="Состав кода">Code composition</h2><select id="composition" class="quiet" aria-label="Code composition"><option value="languages" data-en="By language" data-ru="По языкам">By language</option><option value="categories" data-en="By category" data-ru="По категориям">By category</option></select></div>
+            <div id="composition-chart"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="page" hidden>
+        <div class="page-intro"><div><h1 data-en="Projects" data-ru="Проекты">Projects</h1><p id="project-intro" data-en="Explore the measurements available in this workspace." data-ru="Измерения проектов в этом пространстве.">Explore the measurements available in this workspace.</p></div><div class="form-actions"><label id="category-filter" hidden><span class="sr-only" data-en="Project group" data-ru="Группа проектов">Project group</span><select id="group-filter" class="quiet"></select></label><button id="new-project" class="button primary" type="button" hidden data-en="Add project" data-ru="Добавить проект">Add project</button></div></div>
+        <div id="project-list" class="project-grid"></div>
+        <article class="panel spaced" id="project-detail" hidden></article>
+        <article class="panel spaced" id="publication" hidden>
+          <div class="panel-head"><h2 data-en="Publication preview" data-ru="Предпросмотр публикации">Publication preview</h2><button id="preview-public" class="button" type="button" data-en="Review public data" data-ru="Проверить публичные данные">Review public data</button></div>
+          <p data-en="Totals can disclose unnamed sizes by subtraction. Previously published data may persist in Git history and caches." data-ru="Из общей суммы можно вычислить скрытые размеры. Старые публикации могут сохраниться в истории Git и кешах.">Totals can disclose unnamed sizes by subtraction. Previously published data may persist in Git history and caches.</p>
+          <pre id="public-preview" class="code" hidden tabindex="0"></pre>
+          <button id="export-public" class="button primary" type="button" hidden data-en="Approve and export locally" data-ru="Подтвердить и экспортировать локально">Approve and export locally</button>
+        </article>
+      </section>
+
+      <section id="compare" class="page" hidden>
+        <div class="page-intro"><div><h1 data-en="Compare projects" data-ru="Сравнение проектов">Compare projects</h1><p data-en="Compare measured projects under the same ExpertSI method." data-ru="Сравнивай измеренные проекты по одной методике ExpertSI.">Compare measured projects under the same ExpertSI method.</p></div></div>
+        <article class="panel"><div class="field-grid"><label><span data-en="Baseline" data-ru="Базовый проект">Baseline</span><select id="compare-left"></select></label><label><span data-en="Compare with" data-ru="С чем сравнить">Compare with</span><select id="compare-right"></select></label></div><div id="compare-result"></div></article>
+      </section>
+
+      <section id="cards" class="page" hidden>
+        <div class="page-intro"><div><h1>Card Studio</h1><p data-en="Compose a card for your GitHub profile and preview the finished SVG." data-ru="Собери карточку для GitHub-профиля и проверь готовый SVG.">Compose a card for your GitHub profile and preview the finished SVG.</p></div><a class="button" href="#colors">Color Studio</a></div>
+        <div class="editor-grid">
+          <form id="card-form" class="panel form-panel">
+            <div class="field-grid"><label><span data-en="Card" data-ru="Карточка">Card</span><select id="card-type"></select></label><label><span data-en="Data" data-ru="Данные">Data</span><select id="card-audience"><option value="public" data-en="Public view" data-ru="Публичные данные">Public view</option><option value="private" data-en="Private preview" data-ru="Приватный предпросмотр">Private preview</option></select></label></div>
+            <label><span data-en="Title" data-ru="Заголовок">Title</span><input id="card-title" maxlength="160"></label>
+            <label><span data-en="Subtitle" data-ru="Подзаголовок">Subtitle</span><input id="card-subtitle" maxlength="240"></label>
+            <div class="field-grid">
+              <label><span data-en="Width" data-ru="Ширина">Width</span><input id="card-width" type="number" min="300" max="1280"></label>
+              <label><span data-en="Padding" data-ru="Отступ">Padding</span><input id="card-padding" type="number" min="12" max="72"></label>
+              <label><span data-en="Section gap" data-ru="Интервал">Section gap</span><input id="card-gap" type="number" min="0" max="40"></label>
+              <label><span data-en="Chart height" data-ru="Высота графика">Chart height</span><input id="card-chart_height" type="number" min="55" max="250"></label>
+              <label><span data-en="Chart" data-ru="График">Chart</span><select id="card-chart"><option value="line" data-en="Line" data-ru="Линия">Line</option><option value="bar" data-en="Bars" data-ru="Столбцы">Bars</option></select></label>
+              <label><span data-en="Legend" data-ru="Легенда">Legend</span><select id="card-legend"><option value="below" data-en="Below" data-ru="Снизу">Below</option><option value="above" data-en="Above" data-ru="Сверху">Above</option><option value="hidden" data-en="Hidden" data-ru="Скрыта">Hidden</option></select></label>
+              <label><span data-en="Unit" data-ru="Единица">Unit</span><select id="card-unit"><option value="auto" data-en="Auto" data-ru="Авто">Auto</option><option>μBr</option><option>mBr</option><option>Br</option><option>kBr</option><option>MBr</option></select></label>
+              <label><span data-en="List limit" data-ru="Длина списка">List limit</span><input id="card-limit" type="number" min="1" max="20"></label>
+            </div>
+            <fieldset><legend data-en="Sections" data-ru="Разделы">Sections</legend><div id="card-sections" class="sort-list"></div></fieldset>
+            <fieldset><legend data-en="Metrics" data-ru="Метрики">Metrics</legend><div id="card-metrics" class="checks"></div></fieldset>
+            <fieldset><legend data-en="Projects" data-ru="Проекты">Projects</legend><div id="card-projects" class="checks"></div></fieldset>
+            <div class="form-actions"><button class="button" id="save-preset" type="button" data-en="Download preset" data-ru="Скачать пресет">Download preset</button><label class="button file-button"><span data-en="Import preset" data-ru="Импорт пресета">Import preset</span><input type="file" id="load-preset" accept=".json,application/json"></label><button class="button" id="apply-preset" type="button" hidden data-en="Save to workspace" data-ru="Сохранить в проект">Save to workspace</button></div>
+          </form>
+          <div class="editor-side">
+            <article class="panel preview-panel">
+              <div class="panel-head"><h2 data-en="GitHub preview" data-ru="Предпросмотр GitHub">GitHub preview</h2><select id="preview-mode" class="quiet" aria-label="GitHub preview theme"><option value="dark" data-en="Dark README" data-ru="Тёмный README">Dark README</option><option value="light" data-en="Light README" data-ru="Светлый README">Light README</option><option value="plain" data-en="Card only" data-ru="Только карточка">Card only</option></select></div>
+              <div class="readme-preview" id="readme-preview"><div class="readme-heading">README.md</div><img id="card-preview" alt="ExpertBr card preview"></div>
+              <div class="form-actions"><button class="button primary" id="save-svg" type="button">SVG</button><button class="button" id="save-png" type="button">PNG</button><button class="button" id="save-md" type="button">Markdown</button></div>
+            </article>
+            <article class="panel spaced">
+              <div class="panel-head"><h2 data-en="Badge generator" data-ru="Генератор бейджей">Badge generator</h2></div>
+              <div class="field-grid"><label><span data-en="Metric" data-ru="Метрика">Metric</span><select id="badge-type"><option value="br">Br</option><option value="mbr">mBr</option><option value="lines" data-en="Lines" data-ru="Строки">Lines</option><option value="change" data-en="Change" data-ru="Изменение">Change</option><option value="files" data-en="Files" data-ru="Файлы">Files</option><option value="powered">Powered by</option></select></label><label><span data-en="Style" data-ru="Стиль">Style</span><select id="badge-style"><option>Aurora</option><option>Classic</option><option>Flat</option></select></label></div>
+              <div class="field-grid spaced"><label><span data-en="Project" data-ru="Проект">Project</span><select id="badge-project"></select></label><label id="badge-window" hidden><span data-en="Change window" data-ru="Период изменения">Change window</span><select id="badge-days"><option value="" data-en="Latest reading" data-ru="Последнее измерение">Latest reading</option><option value="30">30d</option><option value="90">90d</option><option value="365">365d</option></select></label></div>
+              <img id="badge-preview" alt="ExpertBr badge preview" class="badge-demo"><div class="form-actions"><button class="button" id="badge-svg" type="button">SVG</button><button class="button" id="badge-md" type="button">Markdown</button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="colors" class="page" hidden>
+        <div class="page-intro"><div><h1>Color Studio</h1><p data-en="Tune the palette, surface and typography of the selected card." data-ru="Настрой палитру, фон и типографику выбранной карточки.">Tune the palette, surface and typography of the selected card.</p></div><a class="button" href="#cards">Card Studio</a></div>
+        <div class="editor-grid"><form id="color-form" class="panel form-panel">
+          <label><span data-en="Theme" data-ru="Тема">Theme</span><select id="theme"></select></label>
+          <div id="swatches" class="swatches" aria-hidden="true"></div>
+          <div class="field-grid">
+            <label><span data-en="Background" data-ru="Фон">Background</span><input id="color-background" placeholder="#101320"></label>
+            <label><span data-en="Text" data-ru="Текст">Text</span><input id="color-foreground" placeholder="rgb(239, 240, 255)"></label>
+            <label><span data-en="Secondary text" data-ru="Вторичный текст">Secondary text</span><input id="color-muted" placeholder="hsl(229, 25%, 73%)"></label>
+            <label><span data-en="Stroke" data-ru="Цвет обводки">Stroke</span><input id="color-stroke" placeholder="#23283d"></label>
+            <label><span data-en="Opacity (%)" data-ru="Непрозрачность (%)">Opacity (%)</span><input id="color-opacity" type="number" min="0" max="100"></label>
+            <label><span data-en="Rounding" data-ru="Скругление">Rounding</span><input id="color-radius" type="number" min="0" max="55"></label>
+            <label><span data-en="Border width" data-ru="Толщина обводки">Border width</span><input id="color-border" type="number" min="0" max="5"></label>
+            <label><span data-en="Effect" data-ru="Эффект">Effect</span><select id="color-effect"><option value="" data-en="None" data-ru="Без эффекта">None</option><option value="glow" data-en="Glow" data-ru="Свечение">Glow</option><option value="shadow" data-en="Shadow" data-ru="Тень">Shadow</option></select></label>
+          </div>
+          <label><span data-en="Chart palette, separated by |" data-ru="Палитра графиков через |">Chart palette, separated by |</span><input id="color-palette" placeholder="#8ddcff | #c5a5ff | #fa9bc9"></label>
+          <label><span data-en="Background gradient stops, separated by |" data-ru="Цвета градиента фона через |">Background gradient stops, separated by |</span><input id="color-gradient" placeholder="#101320 | #212145 | #201728"></label>
+          <label><span data-en="Typography" data-ru="Типографика">Typography</span><select id="color-font"><option value="sans">Sans</option><option value="mono">Mono</option><option value="serif">Serif</option></select></label>
+          <div class="form-actions"><button class="button" id="save-theme" type="button" data-en="Download theme" data-ru="Скачать тему">Download theme</button><label class="button file-button"><span data-en="Import theme" data-ru="Импорт темы">Import theme</span><input type="file" id="load-theme" accept=".json,application/json"></label></div>
+        </form><article class="panel preview-panel"><div class="panel-head"><h2 data-en="Live card" data-ru="Карточка в реальном времени">Live card</h2></div><div class="readme-preview"><img id="color-preview" alt="ExpertBr theme preview"></div></article></div>
+      </section>
+
+      <section id="setup" class="page" hidden>
+        <div class="page-intro"><div><h1 data-en="Set up ExpertBr" data-ru="Настройка ExpertBr">Set up ExpertBr</h1><p data-en="Choose your sources, reuse a card preset and download the files for automated updates." data-ru="Выбери источники и пресет карточки, затем скачай файлы для автоматического обновления.">Choose your sources, reuse a card preset and download the files for automated updates.</p></div></div>
+        <div class="editor-grid">
+          <article class="panel form-panel">
+            <h2 data-en="Sources and method" data-ru="Источники и методика">Sources and method</h2>
+            <label><span data-en="Counting method" data-ru="Методика">Counting method</span><select id="setup-method"><option value="physical" data-en="Physical lines" data-ru="Физические строки">Physical lines</option><option value="source" data-en="Source lines" data-ru="Строки исходного кода">Source lines</option></select></label>
+            <label><span data-en="Decimal places" data-ru="Точность">Decimal places</span><input id="setup-precision" type="number" value="2" min="0" max="8"></label>
+            <label class="check"><input id="setup-public-history" type="checkbox"><span data-en="Permit ecosystem history when all included projects allow it" data-ru="Публиковать историю экосистемы, когда её разрешают все включённые проекты">Permit ecosystem history when all included projects allow it</span></label>
+            <div id="setup-projects" class="mini-list"></div>
+            <div class="field-grid"><label><span data-en="GitHub user or organization" data-ru="Пользователь или организация GitHub">GitHub user or organization</span><input id="repo-owner" autocomplete="off"></label><button id="find-repos" class="button" type="button" data-en="List public repos" data-ru="Открытые репозитории">List public repos</button></div>
+            <label id="repo-picker" hidden><span data-en="Repository" data-ru="Репозиторий">Repository</span><select id="repo-options"></select></label>
+            <div class="form-actions"><button id="add-source" class="button" type="button" data-en="Add source" data-ru="Добавить источник">Add source</button><button id="inspect-repo" class="button" type="button" data-en="Inspect public repo" data-ru="Проверить открытый репозиторий">Inspect public repo</button><label class="button file-button"><span data-en="Import public statistics" data-ru="Импорт публичной статистики">Import public statistics</span><input type="file" id="import-report" accept=".json,application/json"></label></div>
+          </article>
+          <article class="panel form-panel"><h2 data-en="Install and automate" data-ru="Установка и автоматизация">Install and automate</h2>
+            <pre class="code">python -m pip install .<br>expertbr studio</pre>
+            <p data-en="Keep the config and history in your private automation repository. Store read and publish credentials as separate Actions secrets." data-ru="Храни конфигурацию и историю в закрытом репозитории автоматизации. Сохрани ключи чтения и публикации в разных секретах Actions.">Keep the config and history in your private automation repository. Store read and publish credentials as separate Actions secrets.</p>
+            <label><span data-en="README card" data-ru="Карточка для README">README card</span><select id="setup-card"></select></label>
+            <div class="form-actions"><button id="download-config" class="button primary" type="button" data-en="Download config" data-ru="Скачать конфигурацию">Download config</button><a class="button" href="expertbr.yml" download>Workflow YAML</a><a class="button" href="expertbr-local.yml" download data-en="Local runner YAML" data-ru="YAML локального runner">Local runner YAML</a><button id="setup-markdown" class="button" type="button" data-en="README snippet" data-ru="Блок README">README snippet</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="guide" class="page" hidden>
+        <div class="page-intro"><div><h1 data-en="The ExpertSI standard" data-ru="Стандарт ExpertSI">The ExpertSI standard</h1><p data-en="ExpertBridge 3.0.0 was estimated at 90,000 lines. That fixed reference defines the Bridge." data-ru="Размер ExpertBridge 3.0.0 оценивался в 90 000 строк. Эта постоянная определяет единицу Br.">ExpertBridge 3.0.0 was estimated at 90,000 lines. That fixed reference defines the Bridge.</p></div></div>
+        <div class="editor-grid">
+          <article class="panel form-panel"><h2 data-en="Bridge calculator" data-ru="Калькулятор Br">Bridge calculator</h2><div class="field-grid">
+            <label><span data-en="Amount" data-ru="Количество">Amount</span><input id="calc-value" type="number" step="any" value="90000"></label>
+            <label><span data-en="From" data-ru="Из">From</span><select id="calc-from"></select></label>
+            <label><span data-en="To" data-ru="В">To</span><select id="calc-to"></select></label>
+            <label><span data-en="Precision" data-ru="Точность">Precision</span><input id="calc-precision" type="number" value="3" min="0" max="8"></label></div><output id="calc-result" class="calc-result"></output></article>
+          <article class="panel"><h2 data-en="Units" data-ru="Единицы">Units</h2><table class="units"><thead><tr><th data-en="Unit" data-ru="Единица">Unit</th><th data-en="Lines" data-ru="Строки">Lines</th></tr></thead><tbody id="unit-rows"></tbody></table></article>
+          <article class="panel documentation"><h2 data-en="Counting and publishing" data-ru="Подсчёт и публикация">Counting and publishing</h2><p data-en="ExpertSI/1 physical counts measured lines across code, tests, documentation and configuration. Source counts nonblank, noncomment lines in production source. Patches are measured separately." data-ru="ExpertSI/1 Physical считает учитываемые строки кода, тестов, документации и конфигурации. Source считает непустые строки производственного кода без комментариев. Патчи измеряются отдельно.">ExpertSI/1 physical counts measured lines across code, tests, documentation and configuration. Source counts nonblank, noncomment lines in production source. Patches are measured separately.</p><pre class="code">expertbr scan --repo owner/repo<br>expertbr scan --path ./project --working<br>expertbr publish<br>expertbr publish --approve --site</pre><p data-en="Add the ExpertBr markers to your profile README, review the exported data, then enable the scheduled workflow." data-ru="Добавь маркеры ExpertBr в README профиля, проверь экспорт и включи workflow по расписанию.">Add the ExpertBr markers to your profile README, review the exported data, then enable the scheduled workflow.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="project-dialog">
+    <form id="project-form" class="form-panel">
+      <div class="panel-head"><h2 id="project-title" data-en="Project settings" data-ru="Настройки проекта">Project settings</h2><button id="close-project" class="button icon-button" type="button" aria-label="Close">×</button></div>
+      <div class="field-grid">
+        <label><span data-en="Display name" data-ru="Отображаемое имя">Display name</span><input id="project-name" required maxlength="160"></label>
+        <label><span data-en="Source" data-ru="Источник">Source</span><select id="source-kind"><option value="github">GitHub</option><option value="local" data-en="Local directory" data-ru="Локальная папка">Local directory</option></select></label>
+        <label class="wide"><span id="location-label" data-en="Repository or path" data-ru="Репозиторий или путь">Repository or path</span><input id="source-location" required autocomplete="off" list="catalog"></label>
+        <datalist id="catalog"></datalist>
+        <label><span data-en="Git branch, tag or commit" data-ru="Ветка, тег или коммит">Git branch, tag or commit</span><input id="source-ref" placeholder="HEAD"></label>
+        <label><span data-en="Subdirectory" data-ru="Подкаталог">Subdirectory</span><input id="source-directory" placeholder="packages/core"></label>
+        <label><span data-en="Group / category" data-ru="Группа / категория">Group / category</span><input id="project-category" list="categories"><datalist id="categories"><option>Minecraft</option><option>Desktop Software</option><option>AI</option><option>Libraries</option><option>Experimental</option></datalist></label>
+        <label><span data-en="Project color" data-ru="Цвет проекта">Project color</span><input id="project-color" placeholder="#8ddcff"></label>
+        <label><span data-en="Icon (character)" data-ru="Иконка (символ)">Icon (character)</span><input id="project-icon" maxlength="4"></label>
+        <label><span data-en="Sort order" data-ru="Порядок">Sort order</span><input id="project-order" type="number" value="0"></label>
+        <label><span data-en="Include globs, one per line" data-ru="Включить по glob, по одному на строку">Include globs, one per line</span><textarea id="project-include" rows="2"></textarea></label>
+        <label><span data-en="Exclude globs, one per line" data-ru="Исключить по glob, по одному на строку">Exclude globs, one per line</span><textarea id="project-exclude" rows="2"></textarea></label>
+        <label><span data-en="Update every N minutes (0 = manual)" data-ru="Интервал обновления в минутах (0 = вручную)">Update every N minutes (0 = manual)</span><input id="project-interval" type="number" min="0" max="525600" value="0"></label>
+        <label><span data-en="Publication" data-ru="Публикация">Publication</span><select id="project-mode"><option value="hidden" data-en="Hidden" data-ru="Скрыт">Hidden</option><option value="total" data-en="Only in total" data-ru="Только в сумме">Only in total</option><option value="named" data-en="Name and size" data-ru="Имя и размер">Name and size</option><option value="alias" data-en="Use alias" data-ru="По псевдониму">Use alias</option><option value="full" data-en="Include public link" data-ru="Добавить публичную ссылку">Include public link</option></select></label>
+        <label class="wide"><span data-en="Public alias" data-ru="Публичный псевдоним">Public alias</span><input id="project-alias" maxlength="160"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input id="project-private" type="checkbox" checked><span data-en="Private source" data-ru="Приватный источник">Private source</span></label>
+        <label class="check"><input id="project-included" type="checkbox" checked><span data-en="Include in totals" data-ru="Учитывать в сумме">Include in totals</span></label>
+        <label class="check"><input id="project-working" type="checkbox"><span data-en="Use working tree" data-ru="Рабочее дерево">Use working tree</span></label>
+        <label class="check"><input id="project-gitignore" type="checkbox" checked><span>.gitignore</span></label>
+      </div>
+      <fieldset><legend data-en="Extra public fields" data-ru="Дополнительные публичные поля">Extra public fields</legend><div id="project-allow" class="checks"></div></fieldset>
+      <p id="project-error" role="alert" hidden></p>
+      <div class="form-actions"><button class="button primary" type="submit" data-en="Save project" data-ru="Сохранить проект">Save project</button><button id="remove-project" class="button danger" type="button" data-en="Remove from workspace" data-ru="Убрать из пространства">Remove from workspace</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

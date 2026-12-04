@@ -1,0 +1,106 @@
+name: Update ExpertBr
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  repository_dispatch:
+    types: [expertbr-source-changed]
+  push:
+    paths: [expertbr.private.json, '.github/workflows/expertbr.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expertbr-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install trusted ExpertBr build
+        env:
+          EXPERTBR_INSTALL: ${{ vars.EXPERTBR_INSTALL }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPERTBR_INSTALL"
+          python -m pip install -- "$EXPERTBR_INSTALL"
+      - name: Refresh approved sources
+        env:
+          EXPERTBR_READ_TOKEN: ${{ secrets.EXPERTBR_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -f expertbr.local-measurements.json ]]; then
+            expertbr history --transfer-in expertbr.local-measurements.json --matching-only > /dev/null
+          fi
+          expertbr scan --cloud > /dev/null
+      - name: Save private history
+        env:
+          AUTOMATION_TOKEN: ${{ github.token }}
+          AUTOMATION_REPO: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "ExpertBr"
+          git config user.email "expertbr@users.noreply.github.com"
+          git add -f -- .expertbr/history.sqlite3
+          if ! git diff --cached --quiet; then
+            git commit -qm "Record ExpertBr measurements"
+            auth="$(printf 'x-access-token:%s' "$AUTOMATION_TOKEN" | base64 -w0)"
+            echo "::add-mask::$auth"
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraHeader
+            export GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
+            remote="https://github.com/$AUTOMATION_REPO.git"
+            for attempt in 1 2 3; do
+              git fetch --quiet "$remote" "refs/heads/$BASE_BRANCH"
+              git rebase --quiet FETCH_HEAD
+              if git push --quiet "$remote" "HEAD:refs/heads/$BASE_BRANCH"; then exit 0; fi
+              sleep "$attempt"
+            done
+            exit 1
+          fi
+      - name: Check out publication target
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.EXPERTBR_PUBLISH_REPO }}
+          ref: ${{ vars.EXPERTBR_PUBLISH_BRANCH }}
+          token: ${{ secrets.EXPERTBR_WRITE_TOKEN }}
+          path: .expertbr-target
+          persist-credentials: false
+      - name: Generate the public bundle
+        env:
+          ANALYTICS_PAGE: ${{ vars.EXPERTBR_PAGE_URL }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ -n "$ANALYTICS_PAGE" ]]; then flags+=(--page "$ANALYTICS_PAGE"); fi
+          expertbr publish --approve --site --output .expertbr-target/expertbr \
+            --readme .expertbr-target/README.md "${flags[@]}" > /dev/null
+      - name: Publish only exported files
+        env:
+          EXPERTBR_WRITE_TOKEN: ${{ secrets.EXPERTBR_WRITE_TOKEN }}
+          TARGET_REPO: ${{ vars.EXPERTBR_PUBLISH_REPO }}
+          TARGET_BRANCH: ${{ vars.EXPERTBR_PUBLISH_BRANCH }}
+        run: |
+          set -euo pipefail
+          cd .expertbr-target
+          git config user.name "ExpertBr"
+          git config user.email "expertbr@users.noreply.github.com"
+          git add -- README.md expertbr/*.svg expertbr/statistics.json expertbr/statistics.csv expertbr/embed.md \
+            expertbr/index.html expertbr/styles.css expertbr/app.js expertbr/cards.js expertbr/kit.js \
+            expertbr/expertbr.yml expertbr/expertbr-local.yml
+          if ! git diff --cached --quiet; then
+            git commit -qm "Update ExpertBr profile statistics"
+            auth="$(printf 'x-access-token:%s' "$EXPERTBR_WRITE_TOKEN" | base64 -w0)"
+            echo "::add-mask::$auth"
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraHeader GIT_CONFIG_VALUE_0="Authorization: Basic $auth" \
+              git push --quiet "https://github.com/$TARGET_REPO.git" "HEAD:refs/heads/$TARGET_BRANCH"
+          fi

@@ -1,0 +1,14 @@
+.venv/
+.expertbr/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.expertbr-env/
+.expertbr-local-state/
+.ruff_cache/
+expertbr.private.json
+expertbr.local-measurements.json
+.env
+.env.*

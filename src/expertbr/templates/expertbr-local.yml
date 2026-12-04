@@ -1,0 +1,67 @@
+name: Measure local ExpertBr projects
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expertbr-local-measurements
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.event.repository.private == true
+    runs-on: [self-hosted, "${{ vars.EXPERTBR_LOCAL_RUNNER || 'expertbr-local' }}"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up a local ExpertBr environment
+        env:
+          EXPERTBR_INSTALL: ${{ vars.EXPERTBR_INSTALL }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPERTBR_INSTALL"
+          python -m venv .expertbr-env
+          if [[ -d .expertbr-env/Scripts ]]; then
+            cygpath -w "$PWD/.expertbr-env/Scripts" >> "$GITHUB_PATH"
+            .expertbr-env/Scripts/python -m pip install -- "$EXPERTBR_INSTALL"
+          else
+            echo "$PWD/.expertbr-env/bin" >> "$GITHUB_PATH"
+            .expertbr-env/bin/python -m pip install -- "$EXPERTBR_INSTALL"
+          fi
+      - name: Calculate local measurements
+        run: |
+          set -euo pipefail
+          expertbr scan --local-only --state .expertbr-local-state > /dev/null
+          expertbr history --state .expertbr-local-state --transfer-out expertbr.local-measurements.json > /dev/null
+      - name: Sync measurements within the private repository
+        env:
+          AUTOMATION_TOKEN: ${{ github.token }}
+          AUTOMATION_REPO: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "ExpertBr"
+          git config user.email "expertbr@users.noreply.github.com"
+          git add -f -- expertbr.local-measurements.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Sync local ExpertBr measurements"
+          auth="$(printf 'x-access-token:%s' "$AUTOMATION_TOKEN" | base64 | tr -d '\r\n')"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraHeader
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
+          remote="https://github.com/$AUTOMATION_REPO.git"
+          for attempt in 1 2 3; do
+            git fetch --quiet "$remote" "refs/heads/$BASE_BRANCH"
+            git rebase --quiet FETCH_HEAD
+            if git push --quiet "$remote" "HEAD:refs/heads/$BASE_BRANCH"; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

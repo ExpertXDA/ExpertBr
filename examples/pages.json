@@ -1,0 +1,11 @@
+{
+  "method": "physical",
+  "projects": [
+    {
+      "id": "expertbr",
+      "name": "ExpertBr",
+      "source": { "kind": "local", "location": ".." },
+      "publication": { "mode": "named", "fields": ["files", "languages", "categories", "freshness"] }
+    }
+  ]
+}

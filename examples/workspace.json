@@ -1,0 +1,10 @@
+{
+  "method": "physical",
+  "locale": "ru",
+  "precision": 2,
+  "public_history": false,
+  "projects": [],
+  "cards": {
+    "ultimate": { "theme": "aurora", "sections": ["hero", "metrics", "projects", "growth", "si"] }
+  }
+}
