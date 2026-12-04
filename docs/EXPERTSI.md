@@ -41,6 +41,7 @@ This list is updated with the profile card.
 <!-- expertbr:start -->
 - [ExpertBridge-3](https://github.com/ExpertXDA/ExpertBridge-3)
 - [ExpertPvP](https://github.com/ExpertXDA/ExpertPvP)
+- [ExpertIDLE](https://github.com/ExpertXDA/ExpertIDLE)
 - [PatPat-Plugin-Folia](https://github.com/ExpertXDA/PatPat-Plugin-Folia)
 - [ExpertBr](https://github.com/ExpertXDA/ExpertBr)
 - [CustomTrader](https://github.com/ExpertXDA/CustomTrader)
