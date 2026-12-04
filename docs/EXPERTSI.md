@@ -4,7 +4,7 @@
 
 **Br** is short for **Bridge**, after **ExpertBridge 3.0.0**. Its codebase was estimated at around 90,000 lines. ExpertSI fixed that estimate as a reference, so **1 Br is exactly 90,000 measured lines** even as ExpertBridge grows.
 
-Divide the measured line count by 90,000 to convert it to Br. For example, 45,000 lines is 0.5 Br. The [profile card](https://github.com/ExpertXDA) uses the physical-line method below.
+Divide the measured line count by 90,000 to convert it to Br. For example, 45,000 lines is 0.5 Br. The [profile card](https://github.com/ExpertXDA) uses the physical-line method below. For a public project with a published GitHub Release, the card displays the newest published version and measures the tree at its release tag. Draft releases are ignored. Projects without a published release use the default branch.
 
 | Unit | Symbol | Exact lines per unit |
 |---|---:|---:|
