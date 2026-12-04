@@ -1,6 +1,10 @@
 # ExpertSI/1
 
-The Bridge uses the historical estimate for **ExpertBridge 3.0.0** as a fixed numerical reference. Future releases do not change the unit. Divide the number of measured lines by 90,000 to obtain Br.
+## Where Br comes from
+
+**Br** is short for **Bridge**, after **ExpertBridge 3.0.0**. Its codebase was estimated at around 90,000 lines. ExpertSI fixed that estimate as a reference, so **1 Br is exactly 90,000 measured lines** even as ExpertBridge grows.
+
+Divide the measured line count by 90,000 to convert it to Br. For example, 45,000 lines is 0.5 Br. The [profile card](https://github.com/ExpertXDA) uses the physical-line method below.
 
 | Unit | Symbol | Exact lines per unit |
 |---|---:|---:|
@@ -29,3 +33,14 @@ Git defaults to regular, tracked blobs at the selected version. Working-tree mod
 Ordinary unified diff hunks are evaluated for added, removed and context lines. Patch file physical size also counts headers and metadata. The patch counters remain independent of both Br methods. Combined merge hunks and binary payloads have no added, removed or context counts. A patch-driven repository's measurement covers its available tracked project text and separate patch counters. A parsed patch is not a measurement of the expanded upstream tree.
 
 Compare results using the same ExpertSI version and method. The private ecosystem chart marks method, membership and source selection changes and suppresses growth across those boundaries. Public history is a projection for the currently authorized set of projects. It excludes historical measurements from other source selections and appears only with explicit permissions. Missing measurements produce no invented points.
+
+## Public projects in the profile card
+
+- [AsincTeleport](https://github.com/ExpertXDA/AsincTeleport)
+- [CustomTrader](https://github.com/ExpertXDA/CustomTrader)
+- [ExpertBr](https://github.com/ExpertXDA/ExpertBr)
+- [ExpertBridge-3](https://github.com/ExpertXDA/ExpertBridge-3)
+- [ExpertPvP](https://github.com/ExpertXDA/ExpertPvP)
+- [LudoPlugin](https://github.com/ExpertXDA/LudoPlugin)
+- [PatPat-Plugin-Folia](https://github.com/ExpertXDA/PatPat-Plugin-Folia)
+- [SnowParticle](https://github.com/ExpertXDA/SnowParticle)
