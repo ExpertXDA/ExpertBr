@@ -36,6 +36,9 @@ Compare results using the same ExpertSI version and method. The private ecosyste
 
 ## Public projects in the profile card
 
+This list is updated with the profile card.
+
+<!-- expertbr:start -->
 - [AsincTeleport](https://github.com/ExpertXDA/AsincTeleport)
 - [CustomTrader](https://github.com/ExpertXDA/CustomTrader)
 - [ExpertBr](https://github.com/ExpertXDA/ExpertBr)
@@ -44,3 +47,4 @@ Compare results using the same ExpertSI version and method. The private ecosyste
 - [LudoPlugin](https://github.com/ExpertXDA/LudoPlugin)
 - [PatPat-Plugin-Folia](https://github.com/ExpertXDA/PatPat-Plugin-Folia)
 - [SnowParticle](https://github.com/ExpertXDA/SnowParticle)
+<!-- expertbr:end -->
