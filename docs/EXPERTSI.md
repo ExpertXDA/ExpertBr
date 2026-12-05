@@ -39,10 +39,12 @@ Compare results using the same ExpertSI version and method. The private ecosyste
 This list is updated with the profile card.
 
 <!-- expertbr:start -->
-- [ExpertBridge-3](https://github.com/ExpertXDA/ExpertBridge-3)
+- [ExpertBridge](https://github.com/ExpertXDA/ExpertBridge)
 - [ExpertPvP](https://github.com/ExpertXDA/ExpertPvP)
 - [ExpertIDLE](https://github.com/ExpertXDA/ExpertIDLE)
+- [ExpertChat](https://github.com/ExpertXDA/ExpertChat)
 - [PatPat-Plugin-Folia](https://github.com/ExpertXDA/PatPat-Plugin-Folia)
+- [ExpertDataCode](https://github.com/ExpertXDA/ExpertDataCode)
 - [ExpertBr](https://github.com/ExpertXDA/ExpertBr)
 - [CustomTrader](https://github.com/ExpertXDA/CustomTrader)
 - [LudoPlugin](https://github.com/ExpertXDA/LudoPlugin)
