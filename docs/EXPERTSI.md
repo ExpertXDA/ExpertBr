@@ -6,6 +6,8 @@
 
 Divide the measured line count by 90,000 to convert it to Br. For example, 45,000 lines is 0.5 Br. The [profile card](https://github.com/ExpertXDA) uses the physical-line method below. For a public project with a published GitHub Release, the card displays the newest published version and measures the tree at its release tag. Draft releases are ignored. Projects without a published release use the default branch.
 
+For ExpertBlockbench, the card measures lines added or rewritten since the [upstream base](https://github.com/jasonjgardner/blockbench-mcp-plugin/tree/97a8a80d3a37bf95c5e136d93d2c7da399fff753). This includes plugins, skills and changes to other files. Unchanged upstream lines and deleted lines are excluded.
+
 | Unit | Symbol | Exact lines per unit |
 |---|---:|---:|
 | Microbridge | μBr | 0.09 |
